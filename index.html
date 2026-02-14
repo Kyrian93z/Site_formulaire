@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Petit message</title>
+
+<style>
+:root{
+  --bg:#0b0f17; --card:#121a2a; --text:#eef2ff; --muted:#b7c1e6;
+  --border:rgba(255,255,255,.12); --accent:#ff7aa8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;display:grid;place-items:center;
+  background:
+    radial-gradient(900px 500px at 20% 10%, rgba(255,122,168,.18), transparent 60%),
+    radial-gradient(900px 500px at 80% 20%, rgba(110,168,254,.16), transparent 60%),
+    linear-gradient(180deg,var(--bg),#070a10);
+  color:var(--text);font-family:system-ui,Arial,sans-serif
+}
+.card{
+  width:min(620px,92vw);
+  background:rgba(18,26,42,.92);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 18px 60px rgba(0,0,0,.45);
+  position:relative;
+}
+.pill{
+  display:inline-block;font-size:12px;color:var(--muted);
+  border:1px solid var(--border);
+  padding:5px 10px;border-radius:999px;margin-bottom:12px
+}
+h1{margin:0 0 10px;font-size:22px}
+p{margin:0 0 14px;color:var(--muted);line-height:1.55}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{
+  cursor:pointer;border:1px solid var(--border);
+  background:rgba(255,255,255,.06);
+  color:var(--text);padding:10px 12px;border-radius:12px;
+  transition:transform .2s ease,opacity .2s ease;
+  font-size:16px
+}
+button.primary{
+  background:var(--accent);color:#140812;
+  border-color:transparent;font-weight:700
+}
+button:disabled{opacity:.55;cursor:not-allowed}
+.hidden{display:none}
+.result{margin-top:12px;color:var(--muted)}
+
+input{
+  width:100%;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.06);
+  color:var(--text);
+}
+
+/* ===== Envelope style ===== */
+.envelope{
+  background:linear-gradient(145deg,#1a2438,#101827);
+  border:2px solid var(--border);
+  border-radius:14px;
+  padding:25px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.envelope::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:linear-gradient(45deg,transparent 48%,rgba(255,255,255,.05) 49%,rgba(255,255,255,.05) 51%,transparent 52%);
+  pointer-events:none;
+}
+.envelope h2{
+  margin:0 0 12px;
+  font-size:18px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <div class="pill" id="stepLabel">Étape 1 / 6</div>
+
+  <!-- STEP 1: ENVELOPPE -->
+  <section id="step0">
+    <div class="envelope">
+      <h2>Notification Officielle</h2>
+      <p>À titre professionnel, vous êtes tenu(e) de répondre aux questions suivantes.</p>
+
+      <p style="margin-top:18px; font-size:13px; opacity:.75; line-height:1.4;">
+        Pour toute réclamation relative à l’injustice supposée des questions de ce formulaire,
+        contestation du niveau d’exigence, désaccord stratégique ou critique méthodologique,
+        merci de vous adresser exclusivement à
+        <strong>Kyrian, Responsable de la Conformité des Formulaires</strong>.
+        <br><br>
+        Toute contestation sera traitée sous un délai estimé entre 3 et 97 jours ouvrables.
+      </p>
+
+      <p>Merci de votre coopération immédiate.</p>
+      <button class="primary" id="openLetter" type="button">Ouvrir le document</button>
+    </div>
+  </section>
+
+  <!-- STEP 2 : Mood -->
+  <section id="step1" class="hidden">
+    <h1>Comment tu vas ?</h1>
+
+    <div class="row" style="margin-top:15px;">
+      <button class="mood" type="button">😊 Bien</button>
+      <button class="mood" type="button">😌 Détente</button>
+      <button class="mood" type="button">🛋️ Pépouse</button>
+      <button class="mood" type="button">🔥 En forme</button>
+      <button class="mood" type="button">😴 Fatiguée</button>
+      <button class="mood" type="button">🤯 Un peu débordée</button>
+      <button class="mood" type="button">🧠 Focus</button>
+      <button class="mood" type="button">🎧 Dans ma bulle</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 : Couleur -->
+  <section id="step2" class="hidden">
+    <h1>Ta couleur préférée ?</h1>
+    <input id="colorInput" placeholder="Ex: bleu nuit, vert menthe, bordeaux..." />
+    <div class="row" style="margin-top:15px;">
+      <button id="back1" type="button">Retour</button>
+      <button class="primary" id="next2" type="button" disabled>Continuer</button>
+    </div>
+  </section>
+
+  <!-- STEP 4 : Sport -->
+  <section id="step3" class="hidden">
+    <h1>C’est quoi le sport que tu fais, si t’en fais ?</h1>
+    <input id="sportInput" placeholder="Ex: muscu, course, danse, yoga, escalade, j’en fais pas..." />
+    <div class="row" style="margin-top:15px;">
+      <button id="back2" type="button">Retour</button>
+      <button class="primary" id="next3" type="button" disabled>Continuer</button>
+    </div>
+  </section>
+
+  <!-- STEP 5 FINAL -->
+  <section id="step4" class="hidden">
+    <h1>Dernière question…</h1>
+    <p>Maintenant, si je te propose un date… est-ce que tu viendrais ?</p>
+
+    <div class="row">
+      <button id="finalNo" type="button">Non</button>
+      <button class="primary" id="finalYes" type="button">Oui</button>
+    </div>
+
+    <div id="result" class="result"></div>
+  </section>
+
+  <!-- STEP 6 : CONTESTATION -->
+  <section id="step5" class="hidden">
+    <h1>Procédure de contestation</h1>
+    <p>
+      Si vous souhaitez contester la décision prise dans ce formulaire,
+      merci d’effectuer votre réclamation directement sur :
+    </p>
+
+    <p style="font-size:20px; font-weight:bold; margin-top:10px;">
+      @kyrian.ryr
+    </p>
+
+    <p style="margin-top:15px; opacity:.75;">
+      Toute contestation envoyée ailleurs ne sera pas traitée.
+    </p>
+
+    <div class="row" style="margin-top:20px;">
+      <button id="restart" type="button">Revenir au début</button>
+    </div>
+  </section>
+</div>
+
+<script>
+  const steps = [
+    document.getElementById("step0"),
+    document.getElementById("step1"),
+    document.getElementById("step2"),
+    document.getElementById("step3"),
+    document.getElementById("step4"),
+    document.getElementById("step5")
+  ];
+  const stepLabel = document.getElementById("stepLabel");
+
+  function show(n){
+    steps.forEach(s => s.classList.add("hidden"));
+    steps[n].classList.remove("hidden");
+    stepLabel.textContent = `Étape ${n+1} / 6`;
+  }
+
+  // Step 0 -> Step 1
+  document.getElementById("openLetter").onclick = () => show(1);
+
+  // Step 1 (moods) -> Step 2 (+ message si mood "pas ouf")
+  const moodButtons = Array.from(document.querySelectorAll("#step1 .mood"));
+  const moodSection = document.getElementById("step1");
+
+  const moodMsg = document.createElement("p");
+  moodMsg.className = "result";
+  moodMsg.style.marginTop = "12px";
+  moodSection.appendChild(moodMsg);
+
+  const negativeKeywords = ["Fatiguée", "débordée", "Débordée"];
+  const MOOD_MESSAGE_DELAY = 2200;
+
+  moodButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const txt = btn.textContent;
+
+      if (negativeKeywords.some(k => txt.includes(k))) {
+        moodMsg.textContent = "J’espère que ça ira mieux avec la suite des questions.";
+        setTimeout(() => {
+          moodMsg.textContent = "";
+          show(2);
+        }, MOOD_MESSAGE_DELAY);
+      } else {
+        moodMsg.textContent = "";
+        show(2);
+      }
+    });
+  });
+
+  // Step 2 (couleur)
+  const colorInput = document.getElementById("colorInput");
+  const next2 = document.getElementById("next2");
+
+  function updateColor(){
+    next2.disabled = (colorInput.value.trim() === "");
+  }
+  colorInput.addEventListener("input", updateColor);
+
+  next2.onclick = () => show(3);
+  document.getElementById("back1").onclick = () => show(1);
+
+  // Step 3 (sport)
+  const sportInput = document.getElementById("sportInput");
+  const next3 = document.getElementById("next3");
+
+  function updateSport(){
+    next3.disabled = (sportInput.value.trim() === "");
+  }
+  sportInput.addEventListener("input", updateSport);
+
+  next3.onclick = () => { show(4); resetFinal(); };
+  document.getElementById("back2").onclick = () => show(2);
+
+  // Step 4 (final) — contestation seulement si "Non" a déjà été cliqué
+  const finalYes = document.getElementById("finalYes");
+  const finalNo  = document.getElementById("finalNo");
+  const result   = document.getElementById("result");
+
+  let yesSize = 18;
+  let noOpacity = 1;
+  let noWasClicked = false;
+
+  function resetFinal(){
+    yesSize = 18;
+    noOpacity = 1;
+    noWasClicked = false;
+
+    finalYes.style.fontSize = "";
+    finalYes.style.transform = "";
+
+    finalNo.style.opacity = "";
+    finalNo.style.transform = "";
+    finalNo.style.pointerEvents = "";
+    finalNo.style.display = "";
+
+    result.textContent = "";
+  }
+
+  finalNo.onclick = () => {
+    noWasClicked = true;
+
+    yesSize += 20;
+    finalYes.style.fontSize = yesSize + "px";
+    finalYes.style.transform = "scale(1.2)";
+
+    noOpacity -= 0.3;
+    finalNo.style.opacity = Math.max(0.05, noOpacity);
+
+    if (noOpacity <= 0.05) {
+      finalNo.style.pointerEvents = "none";
+      result.textContent = "Le Non a disparu, désormais il ne te reste qu'un choix.";
+    }
+  };
+
+  finalYes.onclick = () => {
+    finalNo.style.display = "none";
+
+    if (noWasClicked) {
+      result.innerHTML = `
+        Bonne décision, franchement tu ne seras pas déçu.
+        <br><br>
+        <button id="contestBtn" type="button">Contester la décision</button>
+      `;
+      document.getElementById("contestBtn").onclick = () => show(5);
+    } else {
+      result.textContent = "Bonne décision, franchement tu ne seras pas déçu.";
+    }
+  };
+
+  // Step 5 (contestation)
+  document.getElementById("restart").onclick = () => show(0);
+
+  // init
+  show(0);
+</script>
+
+</body>
+</html>
